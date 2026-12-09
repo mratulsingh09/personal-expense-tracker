@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: expense-tracker-api
+    runtime: node
+    rootDir: backend
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: DB_PATH
+        value: /var/data/expenses.db
+      - key: NODE_ENV
+        value: production
+    disk:
+      name: expense-data
+      mountPath: /var/data
+      sizeGB: 1

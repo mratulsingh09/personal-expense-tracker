@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const db = new sqlite3.Database('./expenses.db');
+const db = new sqlite3.Database(process.env.DB_PATH || './expenses.db');
 
 db.run(`
   CREATE TABLE IF NOT EXISTS expenses (
@@ -51,6 +51,7 @@ app.delete('/api/expenses/:id', (req, res) => {
   });
 });
 
-app.listen(5000, () => {
-  console.log('Server running on http://localhost:5000');
+const port = Number(process.env.PORT) || 5000;
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
 });

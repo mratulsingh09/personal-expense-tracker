@@ -1,5 +1,16 @@
 # React + Vite
 
+## Deployment
+
+The frontend is deployed to Vercel and the Express API is deployed separately to Render.
+
+1. Create a Render web service from this repository using the root `render.yaml` blueprint. Its persistent disk stores SQLite data at `/var/data/expenses.db`.
+2. In Vercel, import the same repository and set the project root directory to `frontend`.
+3. Add `VITE_API_URL` in the Vercel project settings, set to the Render service URL followed by `/api/expenses` (for example, `https://your-service.onrender.com/api/expenses`).
+4. Redeploy the Vercel project after setting the environment variable.
+
+For local development, start the API with `npm start` from `backend`, then start Vite from `frontend`; Vite proxies `/api` requests to `http://localhost:5000`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
